@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le jardin de l'Avent</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="petales-fond" aria-hidden="true"></div>
+  <header>
+    <p class="surtitre">Décembre</p>
+    <h1 id="titre"></h1>
+    <p id="sous-titre"></p>
+    <div class="compteur" id="compteur"></div>
+    <div class="apercu" id="apercu" hidden>Mode aperçu : toutes les cases sont ouvertes. <button class="btn petit" id="raz">Remettre à zéro</button></div>
+  </header>
+
+  <main class="grille" id="grille"></main>
+
+  <footer><span id="progression"></span></footer>
+
+  <div class="modale" id="modale" hidden>
+    <div class="fenetre" role="dialog" aria-modal="true">
+      <button class="fermer" id="fermer" aria-label="Fermer">×</button>
+      <div class="entete">
+        <div class="entete-fleur" id="m-fleur"></div>
+        <div>
+          <p class="m-jour" id="m-jour"></p>
+          <h2 id="m-nom"></h2>
+          <p class="m-sens" id="m-sens"></p>
+        </div>
+      </div>
+      <div class="etape" id="m-etape"></div>
+      <div class="jeu" id="m-jeu"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="donnees.js"></script>
+  <script src="fleurs.js"></script>
+  <script src="jeux.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
