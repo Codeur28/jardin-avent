@@ -192,6 +192,14 @@ h2 { font-family: var(--serif); font-size: 30px; margin: 2px 0; }
 .mots .mot { margin: 0; }
 .message { font-family: var(--serif); font-size: 20px; color: var(--encre) !important; font-style: italic; }
 
+/* Musique */
+.musique { position: fixed; left: 14px; bottom: 14px; z-index: 25; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.lecteur iframe { display: block; width: 200px; height: 113px; border: 0; border-radius: 12px; box-shadow: 0 8px 24px #3a1a2733; }
+.btn-musique { border: 0; border-radius: 999px; padding: 10px 16px; background: #fffaf5; color: var(--accent); font-weight: 600; font-size: 14px; box-shadow: 0 4px 16px #c2456a33, inset 0 0 0 1.5px #ecd6dc; }
+.musique:not(.joue) .btn-musique { animation: pulse-m 2.4s ease-in-out infinite; }
+@keyframes pulse-m { 50% { box-shadow: 0 4px 16px #c2456a33, inset 0 0 0 1.5px #ecd6dc, 0 0 0 6px #c2456a22; } }
+@media (max-width: 520px) { .lecteur iframe { width: 160px; height: 90px; } .btn-musique { font-size: 13px; padding: 8px 13px; } }
+
 /* Divers */
 .secoue { animation: secoue .45s; }
 @keyframes secoue { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }

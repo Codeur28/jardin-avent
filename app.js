@@ -35,6 +35,19 @@
   document.title = CONFIG.titre;
   if (APERCU) { $("apercu").hidden = false; $("raz").onclick = () => { localStorage.removeItem(CLE); location.reload(); }; }
 
+  // Musique (lecteur YouTube officiel, lancé au clic : les navigateurs bloquent le son automatique)
+  if (CONFIG.musique && CONFIG.musique.youtube) {
+    const id = CONFIG.musique.youtube, boite = $("musique"), btn = $("btn-musique"), lect = $("lecteur");
+    let joue = false;
+    const maj = () => { btn.innerHTML = joue ? "⏹ Couper la musique" : `🎵 ${echapper(CONFIG.musique.titre || "Musique")}`; boite.classList.toggle("joue", joue); };
+    btn.onclick = () => {
+      joue = !joue;
+      lect.innerHTML = joue ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&loop=1&playlist=${encodeURIComponent(id)}&rel=0&playsinline=1" title="${echapper(CONFIG.musique.titre || "Musique")}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>` : "";
+      maj();
+    };
+    boite.hidden = false; maj();
+  }
+
   // Pétales qui tombent en fond
   const fond = document.querySelector(".petales-fond");
   for (let i = 0; i < 14; i++) {
